@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>江谨信 · 命理研习</title>
+
+<style>
+:root{
+  --bg:#FEFAF5;
+  --card:#FFFFFF;
+  --border:#E8E0D5;
+  --gold:#B28B5E;
+  --text:#2C2C2C;
+  --sub:#6B6256;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
+
+/* NAV */
+nav{
+  position:fixed;
+  width:100%;
+  top:0;
+  background:rgba(254,250,245,0.9);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  z-index:1000;
+}
+
+.nav{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  padding:16px;
+}
+
+.logo{
+  font-weight:600;
+}
+
+.links a{
+  margin-left:20px;
+  text-decoration:none;
+  color:var(--sub);
+}
+
+.links a:hover{color:var(--gold);}
+
+.menu{display:none;cursor:pointer;}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+}
+
+.hero h1{
+  font-family:"Noto Serif SC",serif;
+  font-size:42px;
+  margin-bottom:10px;
+}
+
+.hero p{
+  color:var(--sub);
+  margin-bottom:15px;
+}
+
+.btn{
+  display:inline-block;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  padding:10px 22px;
+  margin:5px;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:var(--gold);
+  color:#fff;
+}
+
+/* SECTION */
+section{
+  max-width:1100px;
+  margin:80px auto;
+  padding:0 20px;
+}
+
+h2{
+  font-size:26px;
+  margin-bottom:30px;
+  font-family:"Noto Serif SC",serif;
+}
+
+/* CARDS */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:22px;
+  border-radius:6px;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 8px 20px rgba(0,0,0,0.04);
+}
+
+.card h3{
+  margin-bottom:10px;
+}
+
+.card p{
+  color:var(--sub);
+  font-size:14px;
+}
+
+/* TAG */
+.tag{
+  display:inline-block;
+  border:1px solid var(--border);
+  padding:4px 10px;
+  margin:5px 5px 0 0;
+  font-size:12px;
+  color:var(--sub);
+}
+
+/* CONTACT */
+.contact{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+
+input,select,textarea{
+  width:100%;
+  padding:10px;
+  margin-bottom:10px;
+  border:1px solid var(--border);
+  background:#fff;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  background:var(--gold);
+  color:#fff;
+  border:none;
+  cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:30px;
+  border-top:1px solid var(--border);
+  color:var(--sub);
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .links{display:none;flex-direction:column;}
+  .links.active{display:flex;}
+  .menu{display:block;}
+  .contact{grid-template-columns:1fr;}
+}
+
+/* ANIMATION */
+.reveal{
+  opacity:0;
+  transform:translateY(30px);
+  transition:0.8s;
+}
+
+.reveal.active{
+  opacity:1;
+  transform:none;
+}
+
+/* TOAST */
+.toast{
+  position:fixed;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#333;
+  color:#fff;
+  padding:12px 20px;
+  border-radius:6px;
+  opacity:0;
+  transition:0.3s;
+}
+.toast.show{opacity:1;}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="nav">
+    <div class="logo">江谨信</div>
+    <div class="menu" onclick="toggle()">☰</div>
+    <div class="links">
+      <a href="#services">服务</a>
+      <a href="#about">师承</a>
+      <a href="#courses">课程</a>
+      <a href="#contact">联系</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h1>江谨信 · 命理研习</h1>
+    <p>北派河洛紫微斗数 / 沈氏玄空第八代 / 四柱八字正统师承</p>
+    <p>以易学智慧助人解惑，知命而励行。</p>
+    <a href="#services" class="btn">探索服务</a>
+    <a href="#contact" class="btn">预约咨询</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="reveal">
+<h2>服务项目</h2>
+<div class="grid">
+  <div class="card"><h3>紫微斗数·八字合参</h3><p>深度批断命盘（详询）</p></div>
+  <div class="card"><h3>梅花易数·占事</h3><p>预测决策（详询）</p></div>
+  <div class="card"><h3>沈氏玄空·阳宅堪舆</h3><p>调理气场（详询）</p></div>
+  <div class="card"><h3>择吉·命名</h3><p>择日起名（详询）</p></div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="reveal">
+<h2>师承背景</h2>
+<div class="card">
+<p>· 北派河洛紫微斗数 —— 师从楚天云阔先生</p>
+<p>· 沈氏玄空风水 —— 第八代传人</p>
+<p>· 四柱八字 —— 师从张文杰师傅</p>
+<br>
+<div style="border:1px dashed var(--border);padding:30px;text-align:center;">江谨信</div>
+</div>
+</section>
+
+<!-- COURSES -->
+<section id="courses" class="reveal">
+<h2>课程教学</h2>
+<div class="grid">
+
+<div class="card">
+<h3>四柱八字精讲</h3>
+<div>
+<span class="tag">干支五行</span>
+<span class="tag">排盘大运</span>
+<span class="tag">格局用神</span>
+</div>
+<br>
+<a href="#contact" class="btn">咨询课程</a>
+</div>
+
+<div class="card">
+<h3>北派河洛紫微斗数系统班</h3>
+<div>
+<span class="tag">河洛理数</span>
+<span class="tag">四化飞星</span>
+<span class="tag">宫位星曜</span>
+</div>
+<br>
+<a href="#contact" class="btn">咨询课程</a>
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal">
+<h2>联系预约</h2>
+<div class="contact">
+  <div>
+    <p>微信：kongkingyet</p>
+    <p>邮箱：2574407349@qq.com</p>
+    <p>建议直接留言，我会尽快回复。</p>
+  </div>
+
+  <div>
+    <input placeholder="姓名">
+    <input placeholder="联系方式">
+    <select>
+      <option>命理咨询</option>
+      <option>风水堪舆</option>
+      <option>课程报名</option>
+      <option>其他</option>
+    </select>
+    <textarea placeholder="留言内容"></textarea>
+    <button onclick="submitForm()">提交</button>
+  </div>
+</div>
+</section>
+
+<footer>
+© 2025 江谨信 · 知命而励行
+</footer>
+
+<div class="toast" id="toast">留言已收到，江谨信会尽快联系您</div>
+
+<script>
+function toggle(){
+  document.querySelector(".links").classList.toggle("active");
+}
+
+// smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.onclick=function(e){
+    e.preventDefault();
+    document.querySelector(this.getAttribute("href")).scrollIntoView({behavior:"smooth"});
+  }
+});
+
+// reveal
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add("active");
+    }
+  });
+});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+// toast
+function submitForm(){
+  let t=document.getElementById("toast");
+  t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),3000);
+}
+</script>
+
+</body>
+</html>
